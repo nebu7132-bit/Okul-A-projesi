@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TÜBİTAK Bilim Portalı | Yapay Zekâ Üretkenlik Paradoksu ve Sistem Yönetişimi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome İkonları -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tone.js (Gömülü Oyun Sesleri İçin) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* KULLANICI ÖZELLEŞTİRİLEBİLİR TEMA DEĞİŞKENLERİ (CSS VARIABLES) */
+        :root {
+            --bg-main: #050816;
+            --bg-panel: rgba(15, 23, 42, 0.78);
+            --bg-card-inner: rgba(9, 13, 28, 0.9);
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --accent-1: #06b6d4; /* Camgöbeği */
+            --accent-2: #8b5cf6; /* Canlı Mor */
+            --accent-3: #10b981; /* Zümrüt */
+            --border-glow: rgba(6, 182, 212, 0.28);
+            --base-font-size: 16px;
+        }
+
+        /* Tema 2: Siber Neon & Fuşya */
+        [data-theme="cyber"] {
+            --bg-main: #090314;
+            --bg-panel: rgba(24, 10, 46, 0.82);
+            --bg-card-inner: rgba(15, 6, 30, 0.92);
+            --text-primary: #ffffff;
+            --text-secondary: #e9d5ff;
+            --text-muted: #c084fc;
+            --accent-1: #ec4899; /* Canlı Pembe */
+            --accent-2: #06b6d4; /* Turkuaz */
+            --accent-3: #f59e0b; /* Altın */
+            --border-glow: rgba(236, 72, 153, 0.35);
+        }
+
+        /* Tema 3: Zümrüt & Güneş Enerjisi */
+        [data-theme="emerald"] {
+            --bg-main: #03120e;
+            --bg-panel: rgba(6, 34, 27, 0.82);
+            --bg-card-inner: rgba(4, 22, 17, 0.92);
+            --text-primary: #f0fdf4;
+            --text-secondary: #bbf7d0;
+            --text-muted: #6ee7b7;
+            --accent-1: #10b981; /* Zümrüt */
+            --accent-2: #f59e0b; /* Amber */
+            --accent-3: #38bdf8; /* Gökyüzü */
+            --border-glow: rgba(16, 185, 129, 0.35);
+        }
+
+        /* Tema 4: Aydınlık Bilim Akademisi (Gündüz Modu) */
+        [data-theme="light"] {
+            --bg-main: #f0f4f8;
+            --bg-panel: rgba(255, 255, 255, 0.92);
+            --bg-card-inner: rgba(241, 245, 249, 0.96);
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --accent-1: #0284c7;
+            --accent-2: #7c3aed;
+            --accent-3: #059669;
+            --border-glow: rgba(2, 132, 199, 0.25);
+        }
+
+        html {
+            font-size: var(--base-font-size);
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            transition: background-color 0.35s ease, color 0.35s ease;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Canlı Arka Plan Izgarası */
+        .bg-vibrant-grid {
+            background-image: 
+                radial-gradient(circle at 15% 15%, color-mix(in srgb, var(--accent-1) 14%, transparent), transparent 40%),
+                radial-gradient(circle at 85% 80%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 40%),
+                linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        }
+
+        /* Dinamik Tema Panelleri */
+        .theme-panel {
+            background: var(--bg-panel);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-glow);
+            box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.35);
+            transition: all 0.3s ease;
+        }
+
+        .theme-inner {
+            background: var(--bg-card-inner);
+            border: 1px solid var(--border-glow);
+        }
+
+        .text-t-primary { color: var(--text-primary); }
+        .text-t-secondary { color: var(--text-secondary); }
+        .text-t-muted { color: var(--text-muted); }
+
+        .gradient-vibrant {
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-vibrant {
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            color: #ffffff;
+            box-shadow: 0 6px 20px -3px color-mix(in srgb, var(--accent-1) 45%, transparent);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-vibrant:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -3px color-mix(in srgb, var(--accent-2) 55%, transparent);
+        }
+
+        /* SPA Ekran Geçiş Animasyonu */
+        .spa-view {
+            display: none;
+            animation: viewFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .spa-view.active {
+            display: block;
+        }
+        @keyframes viewFadeIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Navigasyon Sekme Stilleri */
+        .nav-pill {
+            color: var(--text-secondary);
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+        .nav-pill:hover {
+            background: color-mix(in srgb, var(--accent-1) 15%, transparent);
+            color: var(--text-primary);
+        }
+        .nav-pill.active {
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            color: #ffffff;
+            font-weight: 700;
+            box-shadow: 0 4px 14px color-mix(in srgb, var(--accent-1) 40%, transparent);
+        }
+
+        /* Zoom & Pan Görüntüleyici Konteyneri */
+        .zoom-viewport {
+            overflow: hidden;
+            cursor: grab;
+            position: relative;
+            user-select: none;
+            touch-action: none;
+        }
+        .zoom-viewport:active {
+            cursor: grabbing;
+        }
+        .zoom-target {
+            transform-origin: center center;
+            transition: transform 0.1s ease-out;
+        }
+
+        /* Özel Range Slider */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(148, 163, 184, 0.25);
+            height: 6px;
+            border-radius: 4px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--accent-1);
+            cursor: pointer;
+            border: 2px solid #ffffff;
+        }
+    </style>
+</head>
+<body class="bg-vibrant-grid antialiased">
+
+    <!-- ÜST NAVİGASYON ÇUBUĞU (YENİLEMEDEN EKRAN DEĞİŞTİRME) -->
+    <header class="sticky top-0 z-40 w-full theme-panel border-b">
+        <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            
+            <!-- TÜBİTAK Proje Kimliği -->
+            <button onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group">
+                <div class="w-10 h-10 rounded-xl btn-vibrant flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-atom text-lg"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-black text-sm sm:text-base tracking-tight text-t-primary">SGM-SDD AKADEMİ</span>
+                        <span class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/40">TÜBİTAK</span>
+                    </div>
+                    <p class="text-[11px] text-t-muted hidden sm:block">Yapay Zekâ Paradoksu Bilinçlendirme & Simülasyon Merkezi</p>
+                </div>
+            </button>
+
+            <!-- SPA Ekran Değiştirme Sekmeleri -->
+            <nav class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto py-1 max-w-full">
+                <button onclick="navigateTo('home')" data-nav="home" class="nav-pill active px-3 py-2 rounded-xl text-xs whitespace-nowrap flex items-center gap-1.5">
+                    <i class="fa-solid fa-house"></i> <span>Genel Bakış</span>
+                </button>
+                <button onclick="navigateTo('report')" data-nav="report" class="nav-pill px-3 py-2 rounded-xl text-xs whitespace-nowrap flex items-center gap-1.5">
+                    <i class="fa-solid fa-book-open"></i> <span>Bilimsel Rapor</span>
+                </button>
+                <button onclick="navigateTo('visuals')" data-nav="visuals" class="nav-pill px-3 py-2 rounded-xl text-xs whitespace-nowrap flex items-center gap-1.5">
+                    <i class="fa-solid fa-diagram-project"></i> <span>İnfografik & Zihin Haritası</span>
+                </button>
+                <button onclick="navigateTo('slides')" data-nav="slides" class="nav-pill px-3 py-2 rounded-xl text-xs whitespace-nowrap flex items-center gap-1.5">
+                    <i class="fa-solid fa-person-chalkboard"></i> <span>Sunum (15 Slayt)</span>
+                </button>
+                <button onclick="navigateTo('game')" data-nav="game" class="nav-pill px-3 py-2 rounded-xl text-xs whitespace-nowrap flex items-center gap-1.5">
+                    <i class="fa-solid fa-gamepad"></i> <span>Kod Orkestratörü Oyunu</span>
+                </button>
+                <button onclick="navigateTo('simulator')" data-nav="simulator" class="nav-pill px-3 py-2 rounded-xl text-xs whitespace-nowrap flex items-center gap-1.5">
+                    <i class="fa-solid fa-chart-line"></i> <span>Sistem Dinamiği</span>
+                </button>
+            </nav>
+
+            <!-- Site Özelleştirme Paneli Açma Butonu -->
+            <button onclick="toggleCustomizer()" class="px-3 py-2 rounded-xl theme-inner text-xs font-bold text-t-primary hover:scale-105 transition flex items-center gap-1.5 shrink-0" title="Site Görünümünü Özelleştir">
+                <i class="fa-solid fa-palette text-cyan-400"></i>
+                <span class="hidden md:inline">Görünümü Özelleştir</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- KULLANICI ÖZELLEŞTİRME ÇEKMECESİ (TEMA, RENK, YAZI BOYUTU) -->
+    <div id="customizer-drawer" class="hidden fixed top-16 right-4 z-50 w-80 theme-panel rounded-3xl p-5 shadow-2xl border-2">
+        <div class="flex items-center justify-between border-b border-slate-700/40 pb-3 mb-4">
+            <h3 class="text-sm font-extrabold text-t-primary flex items-center gap-2">
+                <i class="fa-solid fa-sliders text-cyan-400"></i> Siteyi Kendine Göre Özelleştir
+            </h3>
+            <button onclick="toggleCustomizer()" class="text-t-muted hover:text-rose-400"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <!-- 1. Hazır Canlı Renk Temaları -->
+        <div class="mb-4">
+            <label class="block text-xs font-bold text-t-secondary mb-2">Renk Paleti Seçimi</label>
+            <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+                <button onclick="setTheme('default')" class="p-2.5 rounded-xl bg-[#050816] text-cyan-300 border border-cyan-500/50 flex items-center gap-2 hover:scale-[1.02] transition">
+                    <span class="w-3 h-3 rounded-full bg-gradient-to-r from-cyan-400 to-violet-500"></span> Kozmik Neon
+                </button>
+                <button onclick="setTheme('cyber')" class="p-2.5 rounded-xl bg-[#090314] text-pink-300 border border-pink-500/50 flex items-center gap-2 hover:scale-[1.02] transition">
+                    <span class="w-3 h-3 rounded-full bg-gradient-to-r from-pink-500 to-cyan-400"></span> Siber Fuşya
+                </button>
+                <button onclick="setTheme('emerald')" class="p-2.5 rounded-xl bg-[#03120e] text-emerald-300 border border-emerald-500/50 flex items-center gap-2 hover:scale-[1.02] transition">
+                    <span class="w-3 h-3 rounded-full bg-gradient-to-r from-emerald-400 to-amber-400"></span> Zümrüt Enerji
+                </button>
+                <button onclick="setTheme('light')" class="p-2.5 rounded-xl bg-white text-slate-900 border border-sky-500/50 flex items-center gap-2 hover:scale-[1.02] transition">
+                    <span class="w-3 h-3 rounded-full bg-gradient-to-r from-sky-500 to-indigo-600"></span> Aydınlık Akademi
+                </button>
+            </div>
+        </div>
+
+        <!-- 2. Özel Vurgu Rengi Seçici -->
+        <div class="mb-4">
+            <label class="flex items-center justify-between text-xs font-bold text-t-secondary mb-1.5">
+                <span>Özel Vurgu Rengi (Canlı Ton)</span>
+                <input type="color" id="custom-accent-picker" value="#06b6d4" onchange="setCustomAccent(this.value)" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
+            </label>
+        </div>
+
+        <!-- 3. Yazı Boyutu (Erişilebilirlik) -->
+        <div class="mb-4">
+            <div class="flex justify-between text-xs font-bold text-t-secondary mb-1.5">
+                <span>Metin Ölçeği</span>
+                <span id="font-size-label" class="font-mono text-cyan-400">100%</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-xs font-bold">
+                <button onclick="setFontSize(14, '88%')" class="py-1.5 rounded-lg theme-inner text-t-primary hover:opacity-80">Küçük</button>
+                <button onclick="setFontSize(16, '100%')" class="py-1.5 rounded-lg theme-inner text-t-primary hover:opacity-80">Normal</button>
+                <button onclick="setFontSize(18, '112%')" class="py-1.5 rounded-lg theme-inner text-t-primary hover:opacity-80">Büyük</button>
+            </div>
+        </div>
+
+        <button onclick="resetCustomization()" class="w-full py-2 rounded-xl bg-rose-500/20 text-rose-400 border border-rose-500/30 text-xs font-bold hover:bg-rose-500 hover:text-white transition">
+            Varsayılan Ayarlara Dön
+        </button>
+    </div>
+
+    <!-- ANA İÇERİK ALANI (YENİLEMEDEN EKRAN DEĞİŞTİREN SPA KONTEYNERİ) -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-5">
+
+        <!-- =====================================================================
+             EKRAN 1: GENEL BAKIŞ (ANA SAHNE - HERO + VİDEO + KONSEPT GÖRSELLERİ)
+             ===================================================================== -->
+        <section id="view-home" class="spa-view active">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                
+                <!-- Sol Kolon: Başlık, Bilimsel Özet & Hızlı Geçiş Kartları -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full theme-inner text-xs font-bold text-cyan-400">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span>TÜBİTAK Araştırma & Toplumsal Farkındalık Platformu</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-t-primary leading-[1.12]">
+                        Yapay Zekâ İllüzyonundan <br>
+                        <span class="gradient-vibrant">Sistem Yönetişimine</span>
+                    </h1>
+
+                    <p class="text-sm sm:text-base text-t-secondary leading-relaxed">
+                        Yapay zekâ kod asistanları geliştiricilere <strong>%20 hızlandıkları yanılsamasını</strong> yaşatırken, nesnel araştırmalar karmaşık projelerde teslimatın <strong>%19 yavaşladığını</strong> ve sistemik arızaların arttığını gösteriyor. Tüm bilimsel bulguları, infografikleri, zihin haritasını ve interaktif simülasyonları sayfa yenilemeden keşfedin.
+                    </p>
+
+                    <!-- Canlı Metrik Özetleri -->
+                    <div class="grid grid-cols-3 gap-3">
+                        <div class="theme-panel rounded-2xl p-4 text-center border-b-4 border-b-purple-500">
+                            <div class="text-2xl sm:text-3xl font-black text-purple-400 font-mono">%39</div>
+                            <div class="text-xs font-semibold text-t-muted mt-1">Algı vs Gerçeklik Sapması (METR)</div>
+                        </div>
+                        <div class="theme-panel rounded-2xl p-4 text-center border-b-4 border-b-amber-500">
+                            <div class="text-2xl sm:text-3xl font-black text-amber-400 font-mono">+%91</div>
+                            <div class="text-xs font-semibold text-t-muted mt-1">PR İnceleme Süresi Artışı (Faros AI)</div>
+                        </div>
+                        <div class="theme-panel rounded-2xl p-4 text-center border-b-4 border-b-emerald-500">
+                            <div class="text-2xl sm:text-3xl font-black text-emerald-400 font-mono">4 Katman</div>
+                            <div class="text-xs font-semibold text-t-muted mt-1">SGM Koruma Mimarisi</div>
+                        </div>
+                    </div>
+
+                    <!-- Hızlı Ekran Geçiş Kartları -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
+                        <button onclick="navigateTo('report')" class="theme-panel p-3 rounded-2xl text-left hover:scale-[1.03] transition group">
+                            <i class="fa-solid fa-book-open text-cyan-400 text-lg mb-1.5 block"></i>
+                            <div class="text-xs font-bold text-t-primary group-hover:text-cyan-400">Detaylı Rapor</div>
+                            <div class="text-[10px] text-t-muted">METR, DORA, Borg</div>
+                        </button>
+                        <button onclick="navigateTo('visuals')" class="theme-panel p-3 rounded-2xl text-left hover:scale-[1.03] transition group">
+                            <i class="fa-solid fa-diagram-project text-emerald-400 text-lg mb-1.5 block"></i>
+                            <div class="text-xs font-bold text-t-primary group-hover:text-emerald-400">Zihin Haritası</div>
+                            <div class="text-[10px] text-t-muted">İnteraktif Yakınlaştırma</div>
+                        </button>
+                        <button onclick="navigateTo('game')" class="theme-panel p-3 rounded-2xl text-left hover:scale-[1.03] transition group">
+                            <i class="fa-solid fa-gamepad text-purple-400 text-lg mb-1.5 block"></i>
+                            <div class="text-xs font-bold text-t-primary group-hover:text-purple-400">Simülasyon Oyunu</div>
+                            <div class="text-[10px] text-t-muted">Kod Orkestratörü</div>
+                        </button>
+                        <button onclick="navigateTo('simulator')" class="theme-panel p-3 rounded-2xl text-left hover:scale-[1.03] transition group">
+                            <i class="fa-solid fa-chart-line text-amber-400 text-lg mb-1.5 block"></i>
+                            <div class="text-xs font-bold text-t-primary group-hover:text-amber-400">Sistem Dinamiği</div>
+                            <div class="text-[10px] text-t-muted">120 Günlük Veri Analizi</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sağ Kolon: Tüm Görsel Medya Dosyalarının Entegrasyonu -->
+                <div class="lg:col-span-5 space-y-4">
+                    <!-- Konsept Görsel 1: Gemini_Generated_Image_gw4u9cgw4u9cgw4u.jpg -->
+                    <div class="theme-panel rounded-3xl p-2.5 overflow-hidden">
+                        <div class="relative rounded-2xl overflow-hidden aspect-video bg-slate-900">
+                            <img src="Gemini_Generated_Image_gw4u9cgw4u9cgw4u.jpg" 
+                                 onerror="this.onerror=null; this.src='https://placehold.co/800x450/0f172a/06b6d4?text=Kaotik+AI+Akisindan+Sistem+Yonetisimine';"
+                                 alt="Pusulalı Mühendis ve Kaotik Veri Akışı" 
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+                                <span class="text-xs font-bold text-white bg-slate-950/80 px-3 py-1 rounded-full border border-cyan-400/40">
+                                    <i class="fa-solid fa-compass text-cyan-400 mr-1.5"></i>Deterministik Pusula: SGM
+                                </span>
+                                <button onclick="navigateTo('visuals')" class="px-3 py-1 rounded-full btn-vibrant text-[11px] font-bold">
+                                    Görselleri İncele
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alt İkili: video.gif + Gemini_Generated_Image_3ouvm3ouvm3ouvm3.jpg -->
+                    <div class="grid grid-cols-12 gap-3">
+                        <div class="col-span-7 theme-panel rounded-2xl p-2.5">
+                            <div class="rounded-xl overflow-hidden h-32 bg-slate-900 relative">
+                                <img src="video.gif" 
+                                     onerror="this.onerror=null; this.src='https://placehold.co/480x270/0f172a/8b5cf6?text=AI+Kod+Uretim+Akisi+(video.gif)';"
+                                     alt="Geliştirici AI Kod Üretim Animasyonu" 
+                                     class="w-full h-full object-cover">
+                                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-rose-600 text-[10px] font-bold text-white flex items-center gap-1">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span> CANLI AKIŞ
+                                </span>
+                            </div>
+                            <p class="text-[11px] text-t-muted mt-1.5">Hızlı kod üretimi inceleme darboğazını tetikler.</p>
+                        </div>
+
+                        <div class="col-span-5 theme-panel rounded-2xl p-2.5 flex flex-col items-center justify-between text-center">
+                            <div class="w-full h-24 rounded-xl bg-white p-1.5 flex items-center justify-center overflow-hidden">
+                                <img src="Gemini_Generated_Image_3ouvm3ouvm3ouvm3.jpg" 
+                                     onerror="this.onerror=null; this.src='https://placehold.co/250x250/ffffff/0f172a?text=Kaostan+Duzene';"
+                                     alt="Kaostan Düzene SGM İkonu" 
+                                     class="max-h-full max-w-full object-contain">
+                            </div>
+                            <span class="text-[11px] font-bold text-emerald-400 mt-1.5">Kaostan Doğrulanmış Düzene</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             EKRAN 2: BİLİMSEL RAPOR & ARAŞTIRMA BULGULARI (ALT SEKMELİ)
+             ===================================================================== -->
+        <section id="view-report" class="spa-view">
+            <div class="theme-panel rounded-3xl p-5 sm:p-7">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/40 pb-4 mb-6">
+                    <div>
+                        <span class="text-xs font-mono font-bold uppercase text-cyan-400">TÜBİTAK Bilimsel Literatür Sentezi</span>
+                        <h2 class="text-xl sm:text-3xl font-black text-t-primary">Araştırma Raporu ve Ampirik Kanıtlar</h2>
+                    </div>
+                    <!-- Rapor Alt Sekmeleri -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="switchReportTab('metr')" id="rtab-metr" class="px-3.5 py-2 rounded-xl btn-vibrant text-xs font-bold">1. %39 Algı Açığı</button>
+                        <button onclick="switchReportTab('slop')" id="rtab-slop" class="px-3.5 py-2 rounded-xl theme-inner text-xs font-bold text-t-secondary">2. AI Slop & Darboğaz</button>
+                        <button onclick="switchReportTab('human')" id="rtab-human" class="px-3.5 py-2 rounded-xl theme-inner text-xs font-bold text-t-secondary">3. İnsan & Psikoloji</button>
+                        <button onclick="switchReportTab('sgm')" id="rtab-sgm" class="px-3.5 py-2 rounded-xl theme-inner text-xs font-bold text-t-secondary">4. SGM Çözüm Mimarisi</button>
+                    </div>
+                </div>
+
+                <!-- Alt Sekme 1: METR & DORA -->
+                <div id="rcontent-metr" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <div class="theme-inner rounded-2xl p-5 border-l-4 border-l-cyan-400">
+                            <div class="text-xs font-bold text-cyan-400 uppercase">METR Beklentisi</div>
+                            <div class="text-4xl font-black text-t-primary font-mono my-2">%24</div>
+                            <p class="text-xs text-t-secondary">Deneyimli açık kaynak geliştiricileri yapay zekânın görev tamamlama hızını %24 artıracağını öngördü.</p>
+                        </div>
+                        <div class="theme-inner rounded-2xl p-5 border-l-4 border-l-purple-400">
+                            <div class="text-xs font-bold text-purple-400 uppercase">Öz-Algı Yanılsaması</div>
+                            <div class="text-4xl font-black text-purple-400 font-mono my-2">%20</div>
+                            <p class="text-xs text-t-secondary">İşlem bittikten sonra geliştiriciler %20 hızlandıklarını hissetti; ancak bu şablon kod yazımının yarattığı psikolojik rahatlamaydı.</p>
+                        </div>
+                        <div class="theme-inner rounded-2xl p-5 border-l-4 border-l-rose-500">
+                            <div class="text-xs font-bold text-rose-400 uppercase">Nesnel Gerçeklik</div>
+                            <div class="text-4xl font-black text-rose-400 font-mono my-2">-%19</div>
+                            <p class="text-xs text-t-secondary">Ampirik zaman ölçümleri görevlerin %19 daha uzun sürdüğünü gösterdi. <strong>39 puanlık algı açığı</strong> hata ayıklama maliyetinden doğdu.</p>
+                        </div>
+                    </div>
+                    <div class="theme-inner rounded-2xl p-5">
+                        <h3 class="text-base font-bold text-t-primary mb-2"><i class="fa-solid fa-industry text-amber-400 mr-2"></i>Otomobil Fabrikası Analojisi & Google DORA 2025</h3>
+                        <p class="text-xs sm:text-sm text-t-secondary leading-relaxed">
+                            Parça üreten robotların hızını 10 katına çıkarıp kalite kontrol hattını aynı kapasitede tutarsanız, fabrika zemininde bitmemiş parça yığınları oluşur. Google DORA 2025 raporuna göre geliştiricilerin %60'ı zamanının yarısından fazlasında AI kullanmakta; bu durum teslimat hacmini (throughput) artırırken sistem istikrarsızlığını ve hotfix/rollback oranlarını tırmandırmaktadır.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Alt Sekme 2: AI Slop & Faros AI -->
+                <div id="rcontent-slop" class="hidden space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="theme-inner rounded-2xl p-5 space-y-3">
+                            <h3 class="text-base font-bold text-amber-400">Faros AI Telemetri Bulguları (10.000+ Geliştirici)</h3>
+                            <ul class="space-y-2.5 text-xs sm:text-sm text-t-secondary">
+                                <li class="flex justify-between border-b border-slate-700/40 pb-1.5"><span>PR Birleştirme (Merge) Oranı:</span><strong class="text-emerald-400 font-mono">+%98</strong></li>
+                                <li class="flex justify-between border-b border-slate-700/40 pb-1.5"><span>Ortalama PR Boyutu (Kod Şişmesi):</span><strong class="text-amber-400 font-mono">+%154</strong></li>
+                                <li class="flex justify-between border-b border-slate-700/40 pb-1.5"><span>PR İnceleme (Review) Süresi:</span><strong class="text-rose-400 font-mono">+%91</strong></li>
+                                <li class="flex justify-between"><span>Üretim Ortamı Hata (Bug) Sayısı:</span><strong class="text-red-400 font-mono">+%9</strong></li>
+                            </ul>
+                        </div>
+                        <div class="theme-inner rounded-2xl p-5 space-y-3">
+                            <h3 class="text-base font-bold text-rose-400">AI Slop & Borg Kod Kokusu Analizi</h3>
+                            <p class="text-xs sm:text-sm text-t-secondary leading-relaxed">
+                                Baltes ve ekibinin analizine göre AI Slop yazılım ekosisteminde <strong>Ortak Malların Trajedisi</strong> yaratır. Borg ve arkadaşlarının Java araştırmasında AI destekli kodların <strong>Complex Method kokusunu +%55</strong>, <strong>Complex Conditional kokusunu +%18</strong> artırdığı kanıtlanmıştır. Başkasının ürettiği deterministik olmayan kodu doğrulama yüküne <em>Doğrulama Vergisi (Verification Tax)</em> denir.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alt Sekme 3: İnsan Faktörü & Psikoloji -->
+                <div id="rcontent-human" class="hidden space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="theme-inner rounded-2xl p-5 space-y-2.5 text-xs sm:text-sm">
+                            <h3 class="text-base font-bold text-purple-400">SoftHouse Vaka Çalışması: Psikolojik Maliyetler</h3>
+                            <p class="text-t-secondary"><strong>• Sorumluluk Kaygısı:</strong> Anlaşılmayan AI kodunun production ortamında patlama korkusu.</p>
+                            <p class="text-t-secondary"><strong>• Zanaat Kimliği Yıkımı:</strong> Kod yazan ustadan "istem denetmenine" dönüşmenin yarattığı değer kaybı.</p>
+                            <p class="text-t-secondary"><strong>• Anlam ve Tatmin Erozyonu:</strong> Yaratıcı işin makineye, sıkıcı hata ayıklamanın insana kalması.</p>
+                            <p class="text-t-secondary"><strong>• Bilişsel Yük Yoğunlaşması:</strong> Başkasının ürettiği kodu okumanın zihinsel yorgunluğu.</p>
+                        </div>
+                        <div class="theme-inner rounded-2xl p-5 space-y-3 text-xs sm:text-sm">
+                            <h3 class="text-base font-bold text-cyan-400">Stanford HAI 2026 & Beceri Körelmesi</h3>
+                            <p class="text-t-secondary">Giriş seviyesi (Junior) yazılım iş ilanları <strong>%67 - %73</strong> oranında daralmış, 22-25 yaş istihdamı %20 düşmüştür. METR testlerinde AI ile kod yazanların iç mantığı kavrama oranı <strong>%50</strong> iken manuel yazanlarda <strong>%67</strong>'dir. Temelsiz <em>Vibe Coding</em> geleceğin kıdemli mimar hattını kurutmaktadır.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alt Sekme 4: SGM Çözüm Mimarisi -->
+                <div id="rcontent-sgm" class="hidden space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+                        <div class="theme-inner rounded-2xl p-4 border-t-4 border-t-cyan-400">
+                            <div class="font-mono font-bold text-cyan-400 mb-1">1. ANAYASAL YÖNETİŞİM</div>
+                            <p class="text-t-secondary">Projenin mimari sınırlarını ve güvenlik kurallarını belirleyen esnetilemez anayasa (<code>/speckit.constitution</code>).</p>
+                        </div>
+                        <div class="theme-inner rounded-2xl p-4 border-t-4 border-t-indigo-400">
+                            <div class="font-mono font-bold text-indigo-400 mb-1">2. YÜRÜTÜLEBİLİR SÖZLEŞMELER</div>
+                            <p class="text-t-secondary">Koddan önce yazılan makine tarafından doğrulanabilir BDD (Gherkin) test senaryoları ve arayüz kontratları.</p>
+                        </div>
+                        <div class="theme-inner rounded-2xl p-4 border-t-4 border-t-emerald-400">
+                            <div class="font-mono font-bold text-emerald-400 mb-1">3. TDAD AJAN DÖNGÜSÜ</div>
+                            <p class="text-t-secondary">Test-Driven Agentic Development: Testlerin doğrulanması ve mutasyon testleriyle halüsinasyonların engellenmesi.</p>
+                        </div>
+                        <div class="theme-inner rounded-2xl p-4 border-t-4 border-t-amber-400">
+                            <div class="font-mono font-bold text-amber-400 mb-1">4. DORA 7 YETKİNLİĞİ</div>
+                            <p class="text-t-secondary">Küçük partiler (Small Batches), güçlü sürüm kontrolü, sağlıklı iç veri ekosistemi ve dahili platformlar.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             EKRAN 3: İNFOGRAFİK & ZİHİN HARİTASI (SAYFA İÇİ GÖMÜLÜ ZOOM & PAN)
+             ===================================================================== -->
+        <section id="view-visuals" class="spa-view">
+            <div class="theme-panel rounded-3xl p-4 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/40 pb-3 mb-4">
+                    <div>
+                        <span class="text-xs font-mono font-bold uppercase text-emerald-400">Sayfa İçi Etkileşimli Görsel İnceleyici</span>
+                        <h2 id="visual-viewer-title" class="text-lg sm:text-2xl font-black text-t-primary">Bütünsel Kavram Zihin Haritası (Mind Map)</h2>
+                    </div>
+
+                    <!-- Görsel Seçim ve Yakınlaştırma Kontrolleri (Yeni Sekme Açmadan) -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="selectEmbeddedVisual('mindmap')" id="vbtn-mindmap" class="px-3.5 py-2 rounded-xl btn-vibrant text-xs font-bold">
+                            <i class="fa-solid fa-diagram-project mr-1"></i> Zihin Haritası
+                        </button>
+                        <button onclick="selectEmbeddedVisual('infographic')" id="vbtn-infographic" class="px-3.5 py-2 rounded-xl theme-inner text-xs font-bold text-t-secondary">
+                            <i class="fa-solid fa-image mr-1"></i> 6 Adım İnfografiği
+                        </button>
+                        <button onclick="selectEmbeddedVisual('compass')" id="vbtn-compass" class="px-3.5 py-2 rounded-xl theme-inner text-xs font-bold text-t-secondary">
+                            <i class="fa-solid fa-compass mr-1"></i> Pusula Konsepti
+                        </button>
+
+                        <!-- Zoom Butonları -->
+                        <div class="flex items-center gap-1 theme-inner rounded-xl p-1 ml-1">
+                            <button onclick="zoomVisual(-0.25)" class="w-8 h-8 rounded-lg hover:bg-slate-700/40 text-t-primary font-bold" title="Uzaklaştır"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+                            <span id="zoom-level-text" class="px-2 font-mono text-xs font-bold text-cyan-400">100%</span>
+                            <button onclick="zoomVisual(0.25)" class="w-8 h-8 rounded-lg hover:bg-slate-700/40 text-t-primary font-bold" title="Yakınlaştır"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+                            <button onclick="resetVisualZoom()" class="px-2.5 h-8 rounded-lg hover:bg-slate-700/40 text-xs font-bold text-t-secondary" title="Sıfırla">Sıfırla</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sürüklenebilir ve Yakınlaştırılabilir Görsel Sahnesi -->
+                <div id="zoom-viewport" class="zoom-viewport w-full h-[520px] sm:h-[620px] rounded-2xl bg-slate-950 border border-slate-700/50 flex items-center justify-center">
+                    <img id="embedded-visual-img" 
+                         src="NotebookLM Mind Map.png" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/1200x800/ffffff/0f172a?text=Zihin+Haritasi+(NotebookLM+Mind+Map.png)';"
+                         alt="Etkileşimli Bilimsel Görsel" 
+                         class="zoom-target max-h-full max-w-full object-contain pointer-events-none">
+                    <div class="absolute bottom-3 left-3 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700 text-[11px] text-slate-300">
+                        <i class="fa-solid fa-hand-pointer text-cyan-400 mr-1.5"></i>Fare tekerleği veya butonlarla yakınlaştırın, basılı tutarak sürükleyin.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             EKRAN 4: SUNUM MODÜLÜ (15 SLAYTLIK YÖNETİCİ SUNUMU)
+             ===================================================================== -->
+        <section id="view-slides" class="spa-view">
+            <div class="theme-panel rounded-3xl p-5 sm:p-8 max-w-5xl mx-auto">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/40 pb-4 mb-6">
+                    <div>
+                        <span class="text-xs font-mono font-bold uppercase text-purple-400">Kod_Üretiminden_Sistem_Yönetişimine.pptx</span>
+                        <h2 class="text-xl sm:text-2xl font-black text-t-primary">İnteraktif Bilim Sunumu (15 Slayt)</h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="changeSlide(-1)" class="px-4 py-2 rounded-xl theme-inner text-xs font-bold text-t-primary hover:opacity-80">
+                            <i class="fa-solid fa-arrow-left mr-1.5"></i> Önceki Slayt
+                        </button>
+                        <span id="slide-counter" class="px-3.5 py-2 rounded-xl btn-vibrant font-mono text-xs font-bold">Slayt 1 / 15</span>
+                        <button onclick="changeSlide(1)" class="px-4 py-2 rounded-xl theme-inner text-xs font-bold text-t-primary hover:opacity-80">
+                            Sonraki Slayt <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="slide-viewer" class="theme-inner rounded-2xl p-6 sm:p-10 min-h-[280px] flex flex-col justify-between">
+                    <!-- JS ile doldurulacak -->
+                </div>
+
+                <!-- Slayt Hızlı Seçim Noktaları -->
+                <div id="slide-dots" class="flex flex-wrap justify-center gap-1.5 mt-5"></div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             EKRAN 5: GÖMÜLÜ SİMÜLASYON OYUNU (KOD ORKESTRATÖRÜ: AI PARADOKSU)
+             ===================================================================== -->
+        <section id="view-game" class="spa-view">
+            <div class="theme-panel rounded-3xl p-4 sm:p-5">
+                <!-- Oyun Üst Metrik Paneli -->
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/40 pb-3 mb-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl btn-vibrant flex items-center justify-center"><i class="fa-solid fa-microchip"></i></div>
+                        <div>
+                            <h2 class="text-base sm:text-lg font-black text-t-primary">KOD ORKESTRATÖRÜ: AI PARADOKSU</h2>
+                            <p class="text-[11px] text-t-muted">PR Darboğazını aş ve Belirtim Yönetişimi (SGM) ile projeyi teslim et!</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="startNewGame()" class="px-3.5 py-1.5 rounded-xl btn-vibrant text-xs font-bold">
+                            <i class="fa-solid fa-play mr-1"></i> Yeni Oyun Başlat
+                        </button>
+                        <button id="btn-game-sound" onclick="toggleGameSound()" class="px-3 py-1.5 rounded-xl theme-inner text-xs font-bold text-t-primary">
+                            <i id="game-sound-icon" class="fa-solid fa-volume-xmark"></i> Ses
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 5 Canlı Metrik -->
+                <div class="grid grid-cols-2 lg:grid-cols-5 gap-2.5 mb-4">
+                    <div class="theme-inner rounded-xl p-3">
+                        <div class="text-[10px] font-bold text-t-muted uppercase">Sprint Süresi</div>
+                        <div class="text-xl font-black text-cyan-400 font-mono" id="g-time">90s</div>
+                    </div>
+                    <div class="theme-inner rounded-xl p-3">
+                        <div class="text-[10px] font-bold text-purple-400 uppercase">Algılanan Hız (İllüzyon)</div>
+                        <div class="text-xl font-black text-purple-400 font-mono" id="g-perceived">%100</div>
+                    </div>
+                    <div class="theme-inner rounded-xl p-3">
+                        <div class="text-[10px] font-bold text-emerald-400 uppercase">Nesnel Teslimat</div>
+                        <div class="text-xl font-black text-emerald-400 font-mono" id="g-progress">%0</div>
+                    </div>
+                    <div class="theme-inner rounded-xl p-3">
+                        <div class="text-[10px] font-bold text-amber-400 uppercase">Teknik Borç (AI Slop)</div>
+                        <div class="text-xl font-black text-amber-400 font-mono" id="g-debt">%10</div>
+                    </div>
+                    <div class="col-span-2 lg:col-span-1 theme-inner rounded-xl p-3">
+                        <div class="text-[10px] font-bold text-rose-400 uppercase">Bilişsel Yük / Kavrama</div>
+                        <div class="text-xl font-black text-rose-400 font-mono" id="g-cognitive">%15 <span class="text-xs text-cyan-400" id="g-skill">(%67)</span></div>
+                    </div>
+                </div>
+
+                <!-- Oyun Canvas & SGM Kontrol Paneli -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-4">
+                    <div class="lg:col-span-8 theme-inner rounded-2xl p-2.5 flex flex-col">
+                        <div id="g-canvas-wrap" class="relative w-full h-[250px] sm:h-[280px] rounded-xl bg-slate-950 overflow-hidden">
+                            <canvas id="gameCanvas"></canvas>
+                            <div id="g-banner" class="absolute top-2.5 left-3 right-3 text-center pointer-events-none">
+                                <span id="g-banner-text" class="px-3.5 py-1 rounded-full bg-slate-900/95 border border-cyan-500/40 text-xs font-semibold text-cyan-200">
+                                    "Yeni Oyun Başlat" butonuna basarak simülasyonu başlatın!
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-4 theme-inner rounded-2xl p-3.5 flex flex-col justify-between gap-2">
+                        <div class="text-xs font-bold text-t-primary border-b border-slate-700/40 pb-1.5 flex justify-between">
+                            <span>SGM Yönetişim Kalkanları</span>
+                            <span id="g-mode-badge" class="text-amber-400 font-mono">Mod: Vibe Coding</span>
+                        </div>
+                        <button onclick="activateGameGov('constitution')" id="g-upg-const" class="w-full text-left p-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-xs transition flex justify-between items-center">
+                            <div>
+                                <div class="font-bold text-cyan-300">1. Anayasal Kurallar</div>
+                                <div class="text-[10px] text-slate-400">AI Slop riskini %50 azaltır</div>
+                            </div>
+                            <span class="font-mono text-[10px] px-2 py-1 rounded bg-cyan-500/20 text-cyan-300" id="g-badge-const">%15 İlerleme</span>
+                        </button>
+                        <button onclick="activateGameGov('contracts')" id="g-upg-cont" class="w-full text-left p-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-xs transition flex justify-between items-center">
+                            <div>
+                                <div class="font-bold text-indigo-300">2. BDD Sözleşmeleri</div>
+                                <div class="text-[10px] text-slate-400">Otomatik kontrat doğrulama</div>
+                            </div>
+                            <span class="font-mono text-[10px] px-2 py-1 rounded bg-indigo-500/20 text-indigo-300" id="g-badge-cont">%25 İlerleme</span>
+                        </button>
+                        <button onclick="activateGameGov('tdad')" id="g-upg-tdad" class="w-full text-left p-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-xs transition flex justify-between items-center">
+                            <div>
+                                <div class="font-bold text-emerald-300">3. TDAD Ajan Sistemi</div>
+                                <div class="text-[10px] text-slate-400">PR kuyruğunu otomatik eritir</div>
+                            </div>
+                            <span class="font-mono text-[10px] px-2 py-1 rounded bg-emerald-500/20 text-emerald-300" id="g-badge-tdad">%35 İlerleme</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Oyun Aksiyon Butonları (Canvas Dışında) -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5">
+                    <button onclick="gameActionVibe()" class="p-3 rounded-2xl bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-95 text-white font-bold text-xs sm:text-sm shadow-lg transition">
+                        <i class="fa-solid fa-bolt text-yellow-300 mr-1"></i> AI Vibe Coding
+                        <span class="block text-[10px] font-normal text-purple-100 mt-0.5">Hızlı kod üret (+AI Slop riski)</span>
+                    </button>
+                    <button onclick="gameActionReview()" class="p-3 rounded-2xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:opacity-95 text-white font-bold text-xs sm:text-sm shadow-lg transition">
+                        <i class="fa-solid fa-magnifying-glass-chart mr-1"></i> PR İncele & Birleştir
+                        <span class="block text-[10px] font-normal text-cyan-100 mt-0.5">Kuyruğu doğrular (+Bilişsel yük)</span>
+                    </button>
+                    <button onclick="gameActionRefactor()" class="p-3 rounded-2xl bg-gradient-to-r from-amber-600 to-orange-600 hover:opacity-95 text-white font-bold text-xs sm:text-sm shadow-lg transition">
+                        <i class="fa-solid fa-broom mr-1"></i> AI Slop Temizle
+                        <span class="block text-[10px] font-normal text-amber-100 mt-0.5">Teknik borcu azaltır</span>
+                    </button>
+                    <button onclick="gameActionManual()" class="p-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:opacity-95 text-white font-bold text-xs sm:text-sm shadow-lg transition">
+                        <i class="fa-solid fa-code mr-1"></i> Manuel Mimari & Dinlen
+                        <span class="block text-[10px] font-normal text-emerald-100 mt-0.5">Bilişsel yükü düşürür</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             EKRAN 6: GÖMÜLÜ SİSTEM DİNAMİĞİ & CSV VERİ LABORATUVARI
+             ===================================================================== -->
+        <section id="view-simulator" class="spa-view">
+            <div class="theme-panel rounded-3xl p-4 sm:p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/40 pb-3 mb-4">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-black text-t-primary">SGM-SDD SİSTEM DİNAMİĞİ & VERİ LABORATUVARI</h2>
+                        <p class="text-[11px] text-t-muted">120 günlük yazılım geliştirme sürecini parametrelerle modelleyin ve TÜBİTAK raporu için CSV verisi indirin.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="sd-day-badge" class="px-3 py-1.5 rounded-xl theme-inner font-mono text-xs font-bold text-cyan-400">Gün: 0 / 120</span>
+                        <button id="sd-play-btn" onclick="toggleSD()" class="px-4 py-1.5 rounded-xl btn-vibrant text-xs font-bold">
+                            <i class="fa-solid fa-play mr-1"></i> Başlat
+                        </button>
+                        <button onclick="resetSD()" class="px-3 py-1.5 rounded-xl theme-inner text-xs font-bold text-t-primary">Sıfırla</button>
+                        <button onclick="exportSDCSV()" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">
+                            <i class="fa-solid fa-file-csv mr-1"></i> CSV İndir
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    <!-- Sol Kontrol Parametreleri -->
+                    <div class="lg:col-span-4 theme-inner rounded-2xl p-4 space-y-3.5 text-xs">
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <button onclick="applySDPreset('trad')" class="py-1.5 px-2 rounded-lg bg-slate-800 text-slate-200 font-bold hover:bg-slate-700">Geleneksel</button>
+                            <button onclick="applySDPreset('vibe')" class="py-1.5 px-2 rounded-lg bg-amber-600/30 text-amber-300 border border-amber-500/40 font-bold">Vibe Coding</button>
+                            <button onclick="applySDPreset('sgm')" class="py-1.5 px-2 rounded-lg bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 font-bold">Tam SGM</button>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-1"><span>AI Kullanım Yoğunluğu</span><strong id="sd-val-ai" class="text-purple-400 font-mono">%80</strong></div>
+                            <input type="range" id="sd-param-ai" min="0" max="100" value="80" class="w-full" oninput="updateSDParams()">
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><span>PR İnceleme Kapasitesi</span><strong id="sd-val-cap" class="text-cyan-400 font-mono">4 PR/Gün</strong></div>
+                            <input type="range" id="sd-param-cap" min="1" max="10" value="4" class="w-full" oninput="updateSDParams()">
+                        </div>
+
+                        <div class="space-y-1.5 pt-2 border-t border-slate-700/40">
+                            <label class="flex items-center justify-between p-2 rounded-lg bg-slate-900/60 cursor-pointer">
+                                <span>1. Anayasal Kurallar (Spec Kit)</span>
+                                <input type="checkbox" id="sd-chk-const" onchange="updateSDParams()" class="accent-cyan-400">
+                            </label>
+                            <label class="flex items-center justify-between p-2 rounded-lg bg-slate-900/60 cursor-pointer">
+                                <span>2. Yürütülebilir BDD Sözleşmeleri</span>
+                                <input type="checkbox" id="sd-chk-cont" onchange="updateSDParams()" class="accent-indigo-400">
+                            </label>
+                            <label class="flex items-center justify-between p-2 rounded-lg bg-slate-900/60 cursor-pointer">
+                                <span>3. TDAD & DORA Küçük Parçalar</span>
+                                <input type="checkbox" id="sd-chk-tdad" onchange="updateSDParams()" class="accent-emerald-400">
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Sağ Zaman Serisi Grafiği ve KPI'lar -->
+                    <div class="lg:col-span-8 flex flex-col gap-3">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+                            <div class="theme-inner rounded-xl p-2.5">
+                                <div class="text-[10px] text-purple-400 font-bold">ALGILANAN HIZ</div>
+                                <div id="sd-kpi-perc" class="text-lg font-black text-purple-400 font-mono">%128</div>
+                            </div>
+                            <div class="theme-inner rounded-xl p-2.5">
+                                <div class="text-[10px] text-emerald-400 font-bold">NESNEL VERİMLİLİK</div>
+                                <div id="sd-kpi-act" class="text-lg font-black text-emerald-400 font-mono">%89</div>
+                            </div>
+                            <div class="theme-inner rounded-xl p-2.5">
+                                <div class="text-[10px] text-amber-400 font-bold">TEKNİK BORÇ</div>
+                                <div id="sd-kpi-debt" class="text-lg font-black text-amber-400 font-mono">%12</div>
+                            </div>
+                            <div class="theme-inner rounded-xl p-2.5">
+                                <div class="text-[10px] text-cyan-400 font-bold">PR DARBOĞAZI</div>
+                                <div id="sd-kpi-queue" class="text-lg font-black text-cyan-400 font-mono">0 PR</div>
+                            </div>
+                        </div>
+
+                        <div id="sd-chart-wrap" class="theme-inner rounded-2xl p-2 h-[240px] bg-slate-950">
+                            <canvas id="sdChartCanvas"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ALT BİLGİ -->
+    <footer class="theme-panel border-t py-4 mt-auto">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2 text-xs text-t-muted">
+            <div><strong class="text-t-primary">TÜBİTAK Projesi:</strong> Yapay Zekâ Üretkenlik Paradoksu ve Belirtim Odaklı Yönetişim (SGM)</div>
+            <div class="font-mono">METR • Faros AI • Google DORA 2025 • Stanford HAI 2026 • Alenezi</div>
+        </div>
+    </footer>
+
+    <script>
+        // =========================================================================
+        // 1. SAYFA YENİLEMEDEN EKRAN DEĞİŞTİRME (SPA ROUTER)
+        // =========================================================================
+        function navigateTo(viewId) {
+            // Tüm görünümleri gizle
+            document.querySelectorAll('.spa-view').forEach(el => el.classList.remove('active'));
+            // Seçilen görünümü göster
+            const target = document.getElementById(`view-${viewId}`);
+            if (target) target.classList.add('active');
+
+            // Üst menü aktif sekmesini güncelle
+            document.querySelectorAll('.nav-pill').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.nav === viewId);
+            });
+
+            // Canvas boyutlarını görünür olduklarında yeniden hesapla
+            if (viewId === 'game') setTimeout(resizeGameCanvas, 40);
+            if (viewId === 'simulator') setTimeout(() => { resizeSDCanvas(); drawSDChart(); }, 40);
+        }
+
+        // =========================================================================
+        // 2. KULLANICI SİTE ÖZELLEŞTİRME MOTORU (TEMA, VURGU RENGİ, YAZI BOYUTU)
+        // =========================================================================
+        function toggleCustomizer() {
+            document.getElementById('customizer-drawer').classList.toggle('hidden');
+        }
+
+        function setTheme(themeName) {
+            if (themeName === 'default') {
+                document.documentElement.removeAttribute('data-theme');
+            } else {
+                document.documentElement.setAttribute('data-theme', themeName);
+            }
+            localStorage.setItem('tubitak_theme', themeName);
+        }
+
+        function setCustomAccent(hexColor) {
+            document.documentElement.style.setProperty('--accent-1', hexColor);
+            localStorage.setItem('tubitak_accent', hexColor);
+        }
+
+        function setFontSize(px, label) {
+            document.documentElement.style.setProperty('--base-font-size', px + 'px');
+            document.getElementById('font-size-label').textContent = label;
+            localStorage.setItem('tubitak_font_px', px);
+            localStorage.setItem('tubitak_font_lbl', label);
+        }
+
+        function resetCustomization() {
+            document.documentElement.removeAttribute('data-theme');
+            document.documentElement.style.removeProperty('--accent-1');
+            setFontSize(16, '100%');
+            localStorage.clear();
+        }
+
+        // Kayıtlı kullanıcı tercihlerini yükle
+        (function loadSavedPreferences() {
+            const savedTheme = localStorage.getItem('tubitak_theme');
+            if (savedTheme && savedTheme !== 'default') setTheme(savedTheme);
+            const savedAccent = localStorage.getItem('tubitak_accent');
+            if (savedAccent) {
+                setCustomAccent(savedAccent);
+                document.getElementById('custom-accent-picker').value = savedAccent;
+            }
+            const savedPx = localStorage.getItem('tubitak_font_px');
+            const savedLbl = localStorage.getItem('tubitak_font_lbl');
+            if (savedPx && savedLbl) setFontSize(savedPx, savedLbl);
+        })();
+
+        // =========================================================================
+        // 3. BİLİMSEL RAPOR ALT SEKMELERİ
+        // =========================================================================
+        function switchReportTab(tab) {
+            ['metr', 'slop', 'human', 'sgm'].forEach(t => {
+                document.getElementById(`rcontent-${t}`).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`rtab-${t}`);
+                btn.className = t === tab
+                    ? "px-3.5 py-2 rounded-xl btn-vibrant text-xs font-bold"
+                    : "px-3.5 py-2 rounded-xl theme-inner text-xs font-bold text-t-secondary";
+            });
+        }
+
+        // =========================================================================
+        // 4. GÖMÜLÜ İNFOGRAFİK & ZİHİN HARİTASI (ZOOM & PAN GÖRÜNTÜLEYİCİ)
+        // =========================================================================
+        let visScale = 1, visX = 0, visY = 0, isDragging = false, startX = 0, startY = 0;
+        const visImg = document.getElementById('embedded-visual-img');
+        const visViewport = document.getElementById('zoom-viewport');
+
+        function applyVisualTransform() {
+            visImg.style.transform = `translate(${visX}px, ${visY}px) scale(${visScale})`;
+            document.getElementById('zoom-level-text').textContent = `${Math.round(visScale * 100)}%`;
+        }
+
+        function zoomVisual(delta) {
+            visScale = Math.min(3.5, Math.max(0.5, visScale + delta));
+            applyVisualTransform();
+        }
+
+        function resetVisualZoom() {
+            visScale = 1; visX = 0; visY = 0;
+            applyVisualTransform();
+        }
+
+        visViewport.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            zoomVisual(e.deltaY < 0 ? 0.15 : -0.15);
+        });
+
+        visViewport.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            startX = e.clientX - visX;
+            startY = e.clientY - visY;
+        });
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            visX = e.clientX - startX;
+            visY = e.clientY - startY;
+            applyVisualTransform();
+        });
+        window.addEventListener('mouseup', () => isDragging = false);
+
+        function selectEmbeddedVisual(type) {
+            resetVisualZoom();
+            const titleEl = document.getElementById('visual-viewer-title');
+            ['mindmap', 'infographic', 'compass'].forEach(k => {
+                document.getElementById(`vbtn-${k}`).className = k === type
+                    ? "px-3.5 py-2 rounded-xl btn-vibrant text-xs font-bold"
+                    : "px-3.5 py-2 rounded-xl theme-inner text-xs font-bold text-t-secondary";
+            });
+
+            if (type === 'mindmap') {
+                visImg.src = 'NotebookLM Mind Map.png';
+                titleEl.textContent = 'Bütünsel Kavram Zihin Haritası (4 Ana Eksen)';
+            } else if (type === 'infographic') {
+                visImg.src = 'Yapay_Zekâ_Destekli_Yazılım_Geliştirme.png';
+                titleEl.textContent = '6 Adımda Yanılsamadan Verimli Orkestrasyona İnfografiği';
+            } else {
+                visImg.src = 'Gemini_Generated_Image_gw4u9cgw4u9cgw4u.jpg';
+                titleEl.textContent = 'Stokastik Veri Akışından Deterministik Sistem Yönetişimine';
+            }
+        }
+
+        // =========================================================================
+        // 5. 15 SLAYTLIK SUNUM GEZGİNİ
+        // =========================================================================
+        const slidesData = [
+            { num: 1, tag: "Kapak", title: "Üretkenlik Yanılsamasından Sistem Yönetişimine", body: "Yapay Zekâ Çağında Yazılım Geliştirme Süreçlerinin Yeniden Yapılandırılması: Bireysel hız, sistematik tıkanıklıklar ve yeni mimari standartlar." },
+            { num: 2, tag: "METR RCT", title: "Beklenti ve Gerçeklik Uçurumu (%39 Algı Açığı)", body: "Geliştiriciler %24 hızlanma bekledi ve işlem sonunda %20 hızlandıklarını hissetti; ancak ampirik ölçümler görevlerin %19 daha uzun sürdüğünü kanıtladı." },
+            { num: 3, tag: "Google DORA 2025", title: "İvmelenme Savrulması (Acceleration Whiplash)", body: "AI adaptasyonu yazılım teslimat hızını artırırken, güvenli yönetişim sistemleri olmadığı için teslimat istikrarsızlığını tırmandırıyor." },
+            { num: 4, tag: "Sistemik Etki", title: "Yerel Verimlilik, Küresel Tıkanıklık Yaratır", body: "Bireysel üretkenlik artışı + Değişmeyen insan odaklı inceleme sistemleri = Ortak Alanların Trajedisi (Sistemin AI Slop ile boğulması)." },
+            { num: 5, tag: "Faros AI", title: "Sistemik Tıkanıklık: Kod İnceleme Darboğazı", body: "10.000+ geliştirici verisine göre PR birleştirme oranı +%98 ve PR boyutu +%154 artarken; PR inceleme süresi +%91 uzamış ve hatalar +%9 artmıştır." },
+            { num: 6, tag: "Sosyoteknik Kriz", title: "'Yapay Zekâ Çamuru' (AI Slop): 3 Boyutlu Analiz", body: "1) İnceleme Sürtünmesi, 2) Kalite Yıkımı (Complex Method +%55), 3) Sistemik Güçler (zanaat erozyonu ve işgücü kırılımı)." },
+            { num: 7, tag: "Bilişsel Ekonomi", title: "Doğrulama Vergisi (The Verification Tax)", body: "Kod yazarken tasarruf edilen zaman; deterministik olmayan kodu anlama, niyeti çözme ve hata ayıklama süresiyle sıfırlanmaktadır." },
+            { num: 8, tag: "Rol Dönüşümü", title: "Profil Kayması: Geleneksel vs. AI Builder", body: "Geleneksel geliştirici sözdizimi inşasına odaklanırken; AI-Destekli Geliştirici istem oluşturma, bağlam yönetimi ve doğrulama kabiliyetine odaklanır." },
+            { num: 9, tag: "Stanford HAI 2026", title: "Bilişsel Aşınma ve Kayıp Jenerasyon", body: "Junior işe alımları %67-%73 düştü. AI kullananların kodu anlama başarısı %50'de kalırken manuel yazanlarda %67'dir." },
+            { num: 10, tag: "SoftHouse", title: "AI Adaptasyonunun Gizli Psikolojik Maliyeti", body: "Hesap verebilirlik kaygısı, zanaat kimliği yıkımı, anlam erozyonu, bilişsel yük yoğunlaşması ve belirsizlik stresi." },
+            { num: 11, tag: "Zaman Dağılımı", title: "Paradigma Değişimi: Tersine Çevrilen Piramit", body: "Geleneksel piramitte en çok zaman kod yazmaya ayrılırken; yeni paradigmada en geniş pay Mimari Belirtim ve Sistem Tasarımına ayrılır." },
+            { num: 12, tag: "AAMT Matrisi", title: "Yapay Zekâ Entegrasyon Kademeleri Matrisi", body: "Kademe 1 (Pasif Öneri), Kademe 2 (Aktif Üretim), Kademe 3 (Otonom Temsilci - Yönetişimci/Governor ve katı CI/CD sınırları)." },
+            { num: 13, tag: "Google DORA", title: "Etkiyi Büyüten 7 Organizasyonel Yetenek", body: "Net AI duruşu, sağlıklı veri ekosistemi, AI-erişilebilir iç bağlam, güçlü sürüm kontrolü, küçük partiler, kullanıcı odaklılık ve kaliteli iç platformlar." },
+            { num: 14, tag: "Alenezi SGM", title: "Çözüm: Belirtim Yönetişim Kalkanı (SGM)", body: "Otonom AI temsilcisi; insan tarafından yazılan Belirtim & Anayasa kuralları ile deterministik CI/CD boru hattı kalkanları arasına hapsedilmelidir." },
+            { num: 15, tag: "Sonuç", title: "Yazılım Mühendisliğinin Yeni Tanımı", body: "Yeni dönemde yazılım mühendisliği; yapay zekâ ile güçlendirilmiş üretim sistemlerini TASARLAMA, KISITLAMA ve DOĞRULAMA sanatıdır." }
+        ];
+
+        let curSlide = 0;
+        function renderSlide() {
+            const s = slidesData[curSlide];
+            document.getElementById('slide-counter').textContent = `Slayt ${s.num} / 15`;
+            document.getElementById('slide-viewer').innerHTML = `
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 font-mono text-xs font-bold mb-3">SLAYT ${String(s.num).padStart(2, '0')} • ${s.tag}</span>
+                    <h3 class="text-xl sm:text-3xl font-black text-t-primary mb-4">${s.title}</h3>
+                    <p class="text-sm sm:text-lg text-t-secondary leading-relaxed">${s.body}</p>
+                </div>
+                <div class="w-full bg-slate-800 h-2 rounded-full mt-8 overflow-hidden">
+                    <div class="h-full transition-all duration-300" style="width: ${(s.num / 15) * 100}%; background: linear-gradient(90deg, var(--accent-1), var(--accent-2));"></div>
+                </div>
+            `;
+            const dots = document.getElementById('slide-dots');
+            dots.innerHTML = slidesData.map((item, i) => `
+                <button onclick="curSlide=${i}; renderSlide();" class="w-7 h-7 rounded-lg font-mono text-xs font-bold transition ${i === curSlide ? 'btn-vibrant' : 'theme-inner text-t-muted'}">${item.num}</button>
+            `).join('');
+        }
+        function changeSlide(dir) {
+            curSlide = (curSlide + dir + 15) % 15;
+            renderSlide();
+        }
+        renderSlide();
+
+        // =========================================================================
+        // 6. GÖMÜLÜ OYUN: KOD ORKESTRATÖRÜ (SAYFA İÇİ CANVAS & TONE.JS)
+        // =========================================================================
+        let gSound = false, gSynth = null, gTimer = null;
+        const gState = {
+            running: false, time: 90, perceived: 100, progress: 0, debt: 10, cognitive: 15, skill: 67,
+            queue: [], gov: { constitution: false, contracts: false, tdad: false }
+        };
+
+        async function toggleGameSound() {
+            gSound = !gSound;
+            const icon = document.getElementById('game-sound-icon');
+            if (gSound) {
+                if (!gSynth) { await Tone.start(); gSynth = new Tone.PolySynth(Tone.Synth).toDestination(); gSynth.volume.value = -12; }
+                icon.className = "fa-solid fa-volume-high text-cyan-400";
+            } else {
+                icon.className = "fa-solid fa-volume-xmark";
+            }
+        }
+        function playGSound(notes) {
+            if (gSound && gSynth) { try { gSynth.triggerAttackRelease(notes, "16n"); } catch(e) {} }
+        }
+
+        const gCanvas = document.getElementById('gameCanvas');
+        const gCtx = gCanvas.getContext('2d');
+        function resizeGameCanvas() {
+            const wrap = document.getElementById('g-canvas-wrap');
+            if (wrap && wrap.clientWidth > 0) {
+                gCanvas.width = wrap.clientWidth;
+                gCanvas.height = wrap.clientHeight;
+            }
+        }
+
+        function startNewGame() {
+            gState.running = true; gState.time = 90; gState.perceived = 100; gState.progress = 0;
+            gState.debt = 10; gState.cognitive = 15; gState.skill = 67; gState.queue = [];
+            gState.gov = { constitution: false, contracts: false, tdad: false };
+            document.getElementById('g-badge-const').textContent = "%15 İlerleme";
+            document.getElementById('g-badge-cont').textContent = "%25 İlerleme";
+            document.getElementById('g-badge-tdad').textContent = "%35 İlerleme";
+            document.getElementById('g-mode-badge').textContent = "Mod: Vibe Coding";
+            document.getElementById('g-banner-text').textContent = "Oyun Başladı! AI hızını SGM kurallarıyla dengele.";
+            resizeGameCanvas();
+            updateGameUI();
+            clearInterval(gTimer);
+            gTimer = setInterval(() => {
+                if (!gState.running) return;
+                gState.time--;
+                if (gState.queue.length >= 4) { gState.cognitive = Math.min(100, gState.cognitive + 1.5); gState.debt = Math.min(100, gState.debt + 1); }
+                if (gState.cognitive >= 100 || gState.debt >= 100 || gState.time <= 0) {
+                    gState.running = false; clearInterval(gTimer);
+                    document.getElementById('g-banner-text').textContent = gState.progress >= 100 ? "🏆 ZAFER! SGM ile projeyi başarıyla teslim ettin!" : "⚠️ PARADOKS TUZAĞI: Darboğaz veya teknik borç sistemi kilitledi!";
+                }
+                updateGameUI();
+            }, 1000);
+        }
+
+        function gameActionVibe() {
+            if (!gState.running) return;
+            let slopChance = 0.75 - (gState.gov.constitution ? 0.3 : 0) - (gState.gov.contracts ? 0.25 : 0);
+            const isSlop = Math.random() < slopChance;
+            gState.perceived = Math.min(220, gState.perceived + 16);
+            gState.skill = Math.max(45, gState.skill - 2);
+            gState.queue.push({ x: 30, isSlop });
+            if (isSlop) {
+                gState.debt = Math.min(100, gState.debt + 8);
+                playGSound(["C3", "D#3"]);
+                document.getElementById('g-banner-text').textContent = "⚠️ AI Slop üretildi! Kuyruk büyüyor ve teknik borç artıyor.";
+            } else {
+                playGSound(["C5", "E5"]);
+                document.getElementById('g-banner-text').textContent = "✨ SGM kuralları sayesinde temiz AI çıktısı üretildi!";
+                if (gState.gov.tdad) setTimeout(gameActionReview, 500);
+            }
+            updateGameUI();
+        }
+
+        function gameActionReview() {
+            if (!gState.running || gState.queue.length === 0) return;
+            const pr = gState.queue.shift();
+            playGSound(["G4", "B4", "D5"]);
+            if (pr.isSlop) {
+                gState.cognitive = Math.min(100, gState.cognitive + (gState.gov.contracts ? 7 : 14));
+                gState.progress = Math.min(100, gState.progress + 3);
+                document.getElementById('g-banner-text').textContent = "🤯 AI Slop PR'ı zorlukla incelendi (+Bilişsel Yük).";
+            } else {
+                gState.progress = Math.min(100, gState.progress + 8);
+                gState.cognitive = Math.min(100, gState.cognitive + 3);
+                document.getElementById('g-banner-text').textContent = "✅ Temiz PR onaylandı ve canlıya alındı!";
+            }
+            if (gState.progress >= 100) {
+                gState.running = false; clearInterval(gTimer);
+                document.getElementById('g-banner-text').textContent = "🏆 TEBRİKLER! Belirtim Odaklı Yönetişim ile projeyi tamamladın!";
+            }
+            updateGameUI();
+        }
+
+        function gameActionRefactor() {
+            if (!gState.running) return;
+            gState.debt = Math.max(0, gState.debt - 18);
+            gState.cognitive = Math.min(100, gState.cognitive + 5);
+            playGSound(["E4", "G4"]);
+            document.getElementById('g-banner-text').textContent = "🧹 Spagetti kodlar temizlendi, teknik borç düşürüldü.";
+            updateGameUI();
+        }
+
+        function gameActionManual() {
+            if (!gState.running) return;
+            gState.progress = Math.min(100, gState.progress + 5);
+            gState.cognitive = Math.max(0, gState.cognitive - 14);
+            gState.skill = Math.min(75, gState.skill + 2);
+            playGSound(["C5", "G5"]);
+            document.getElementById('g-banner-text').textContent = "🛠️ Manuel mimari tasarım yapıldı, zihin dinlendi.";
+            updateGameUI();
+        }
+
+        function activateGameGov(key) {
+            if (!gState.running || gState.gov[key]) return;
+            const req = { constitution: 15, contracts: 25, tdad: 35 }[key];
+            if (gState.progress < req) {
+                document.getElementById('g-banner-text').textContent = `⚠️ Bu kalkan için en az %${req} Nesnel Teslimat gerekiyor!`;
+                return;
+            }
+            gState.gov[key] = true;
+            playGSound(["C5", "E5", "G5", "C6"]);
+            const badgeId = key === 'constitution' ? 'g-badge-const' : key === 'contracts' ? 'g-badge-cont' : 'g-badge-tdad';
+            document.getElementById(badgeId).textContent = "AKTİF ✓";
+            document.getElementById('g-mode-badge').textContent = "Mod: SGM Orkestrasyon";
+            document.getElementById('g-banner-text').textContent = "🛡️ SGM Yönetişim katmanı devreye alındı!";
+        }
+
+        function updateGameUI() {
+            document.getElementById('g-time').textContent = `${gState.time}s`;
+            document.getElementById('g-perceived').textContent = `%${Math.round(gState.perceived)}`;
+            document.getElementById('g-progress').textContent = `%${Math.round(gState.progress)}`;
+            document.getElementById('g-debt').textContent = `%${Math.round(gState.debt)}`;
+            document.getElementById('g-cognitive').innerHTML = `%${Math.round(gState.cognitive)} <span class="text-xs text-cyan-400">(%${gState.skill})</span>`;
+        }
+
+        function drawGameCanvas() {
+            const w = gCanvas.width, h = gCanvas.height;
+            if (w > 0 && h > 0) {
+                gCtx.clearRect(0, 0, w, h);
+                const midY = h * 0.55, gateX = w * 0.68;
+                gCtx.fillStyle = '#1e293b';
+                gCtx.fillRect(20, midY - 22, w - 40, 44);
+                gCtx.strokeStyle = '#06b6d4';
+                gCtx.lineWidth = 2;
+                gCtx.strokeRect(gateX - 15, midY - 40, 30, 80);
+
+                gCtx.fillStyle = '#94a3b8'; gCtx.font = 'bold 11px Inter'; gCtx.textAlign = 'left';
+                gCtx.fillText('AI ÜRETİM HATTI', 25, midY - 32);
+                gCtx.textAlign = 'center'; gCtx.fillText('PR İNCELEME KAPISI', gateX, midY - 48);
+
+                gState.queue.forEach((pr, idx) => {
+                    const tx = Math.max(40, (gateX - 30) - idx * 24);
+                    pr.x += (tx - pr.x) * 0.15;
+                    gCtx.fillStyle = pr.isSlop ? '#f59e0b' : '#10b981';
+                    gCtx.beginPath(); gCtx.roundRect(pr.x - 10, midY - 10, 20, 20, 5); gCtx.fill();
+                });
+            }
+            requestAnimationFrame(drawGameCanvas);
+        }
+
+        // =========================================================================
+        // 7. GÖMÜLÜ SİSTEM DİNAMİĞİ & CSV VERİ LABORATUVARI
+        // =========================================================================
+        let sdRunning = false, sdTimer = null, sdDay = 0;
+        let sdState = { perceived: 128, actual: 89, debt: 12, queue: 0 };
+        let sdHistory = [];
+
+        function updateSDParams() {
+            const ai = parseInt(document.getElementById('sd-param-ai').value);
+            const cap = parseInt(document.getElementById('sd-param-cap').value);
+            document.getElementById('sd-val-ai').textContent = `%${ai}`;
+            document.getElementById('sd-val-cap').textContent = `${cap} PR/Gün`;
+        }
+
+        function applySDPreset(type) {
+            if (type === 'trad') {
+                document.getElementById('sd-param-ai').value = 15; document.getElementById('sd-param-cap').value = 5;
+                document.getElementById('sd-chk-const').checked = false; document.getElementById('sd-chk-cont').checked = false; document.getElementById('sd-chk-tdad').checked = false;
+            } else if (type === 'vibe') {
+                document.getElementById('sd-param-ai').value = 92; document.getElementById('sd-param-cap').value = 3;
+                document.getElementById('sd-chk-const').checked = false; document.getElementById('sd-chk-cont').checked = false; document.getElementById('sd-chk-tdad').checked = false;
+            } else {
+                document.getElementById('sd-param-ai').value = 80; document.getElementById('sd-param-cap').value = 6;
+                document.getElementById('sd-chk-const').checked = true; document.getElementById('sd-chk-cont').checked = true; document.getElementById('sd-chk-tdad').checked = true;
+            }
+            updateSDParams(); resetSD();
+        }
+
+        function toggleSD() {
+            sdRunning = !sdRunning;
+            document.getElementById('sd-play-btn').innerHTML = sdRunning ? '<i class="fa-solid fa-pause mr-1"></i> Duraklat' : '<i class="fa-solid fa-play mr-1"></i> Başlat';
+            if (sdRunning) {
+                sdTimer = setInterval(stepSD, 250);
+            } else {
+                clearInterval(sdTimer);
+            }
+        }
+
+        function stepSD() {
+            if (sdDay >= 120) { toggleSD(); return; }
+            sdDay++;
+            const ai = parseInt(document.getElementById('sd-param-ai').value) / 100;
+            const cap = parseInt(document.getElementById('sd-param-cap').value);
+            const c1 = document.getElementById('sd-chk-const').checked;
+            const c2 = document.getElementById('sd-chk-cont').checked;
+            const c3 = document.getElementById('sd-chk-tdad').checked;
+
+            let slopProb = ai * 0.72 * (c1 ? 0.5 : 1) * (c2 ? 0.65 : 1);
+            const genPR = 2.5 + ai * 5.2;
+            const effCap = cap * (c2 ? 1.35 : 1) * (c3 ? 1.3 : 1) / (1 + slopProb * 0.6);
+
+            sdState.queue = Math.max(0, sdState.queue + genPR - effCap);
+            sdState.debt = Math.max(2, Math.min(100, sdState.debt + genPR * slopProb * (c1 ? 0.45 : 1.1) - (c3 ? 1.6 : 0.7)));
+            sdState.perceived = Math.round(100 + ai * 36);
+            sdState.actual = Math.max(35, Math.min(145, Math.round(100 + ai * 12 + (c1?7:0) + (c2?8:0) + (c3?12:0) - sdState.queue * 1.7 - sdState.debt * 0.28)));
+
+            sdHistory.push({ day: sdDay, ...sdState });
+            document.getElementById('sd-day-badge').textContent = `Gün: ${sdDay} / 120`;
+            document.getElementById('sd-kpi-perc').textContent = `%${sdState.perceived}`;
+            document.getElementById('sd-kpi-act').textContent = `%${sdState.actual}`;
+            document.getElementById('sd-kpi-debt').textContent = `%${Math.round(sdState.debt)}`;
+            document.getElementById('sd-kpi-queue').textContent = `${Math.round(sdState.queue)} PR`;
+            drawSDChart();
+        }
+
+        function resetSD() {
+            sdRunning = false; clearInterval(sdTimer);
+            document.getElementById('sd-play-btn').innerHTML = '<i class="fa-solid fa-play mr-1"></i> Başlat';
+            sdDay = 0; sdHistory = []; sdState = { perceived: 120, actual: 81, debt: 12, queue: 0 };
+            document.getElementById('sd-day-badge').textContent = 'Gün: 0 / 120';
+            drawSDChart();
+        }
+
+        const sdCanvas = document.getElementById('sdChartCanvas');
+        const sdCtx = sdCanvas.getContext('2d');
+        function resizeSDCanvas() {
+            const w = document.getElementById('sd-chart-wrap');
+            if (w && w.clientWidth > 0) { sdCanvas.width = w.clientWidth; sdCanvas.height = w.clientHeight; }
+        }
+
+        function drawSDChart() {
+            const w = sdCanvas.width, h = sdCanvas.height;
+            if (w <= 0) return;
+            sdCtx.clearRect(0, 0, w, h);
+            if (sdHistory.length < 2) {
+                sdCtx.fillStyle = '#94a3b8'; sdCtx.font = '12px Inter'; sdCtx.textAlign = 'center';
+                sdCtx.fillText('Zaman serisi eğrilerini görmek için "Başlat" butonuna basın...', w / 2, h / 2);
+                return;
+            }
+            const plot = (key, color) => {
+                sdCtx.strokeStyle = color; sdCtx.lineWidth = 2.5; sdCtx.beginPath();
+                sdHistory.forEach((pt, idx) => {
+                    const x = 20 + (idx / 120) * (w - 40);
+                    const y = (h - 20) - (Math.min(160, pt[key]) / 160) * (h - 40);
+                    if (idx === 0) sdCtx.moveTo(x, y); else sdCtx.lineTo(x, y);
+                });
+                sdCtx.stroke();
+            };
+            plot('perceived', '#c084fc');
+            plot('actual', '#10b981');
+            plot('debt', '#f59e0b');
+        }
+
+        function exportSDCSV() {
+            if (sdHistory.length === 0) return;
+            let csv = "Gun,Algilanan_Hiz,Nesnel_Verimlilik,Teknik_Borc,PR_Kuyrugu\n";
+            sdHistory.forEach(r => csv += `${r.day},${r.perceived},${r.actual},${Math.round(r.debt)},${Math.round(r.queue)}\n`);
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+            a.download = `TUBITAK_Sistem_Dinamigi_Gun_${sdDay}.csv`;
+            a.click();
+        }
+
+        // Sayfa Yüklendiğinde Döngüleri Başlat
+        window.onload = function () {
+            resizeGameCanvas();
+            drawGameCanvas();
+            resizeSDCanvas();
+            drawSDChart();
+        };
+        window.addEventListener('resize', () => { resizeGameCanvas(); resizeSDCanvas(); drawSDChart(); });
+    </script>
+</body>
+</html>
